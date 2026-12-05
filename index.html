@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App of Brain Testing</title>
+  <style>
+    :root {
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --green-light: #dcfce7;
+      --white: #ffffff;
+      --bg-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-soft);
+      color: var(--text);
+    }
+
+    .home-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .home-green {
+      background: var(--green);
+      color: var(--white);
+      padding: 40px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .home-green h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .home-green p {
+      font-size: 1.15rem;
+      opacity: 0.95;
+    }
+
+    .home-white {
+      flex: 1;
+      background: var(--white);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--green-dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-white:hover {
+      background: var(--green-light);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: var(--white);
+    }
+
+    .split-screen {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+    }
+
+    @media (max-width: 768px) {
+      .split-screen {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .split-green {
+      background: var(--green);
+      color: var(--white);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .split-white {
+      background: var(--white);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .border-input {
+      width: 100%;
+      background: transparent;
+      border: 1.5px solid var(--text);
+      border-radius: 6px;
+      padding: 11px 13px;
+      font-size: 1rem;
+      color: var(--text);
+      margin-top: 6px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .border-input:focus {
+      border-color: var(--green);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--white);
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .panel-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .panel-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sidebar {
+      background: var(--white);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .side-btn {
+      text-align: left;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .side-btn.active,
+    .side-btn:hover {
+      background: var(--green-light);
+      border-color: var(--green);
+      color: var(--green-dark);
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .option-btn.selected {
+      background: var(--green);
+      color: var(--white);
+      border-color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    .msg-error {
+      color: var(--danger);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .msg-success {
+      color: var(--green-dark);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 9px 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    const STORAGE_KEY = "app_of_brain_testing_v1";
+    const DEFAULT_SAP_ACCOUNTS = [
+      { id: "sap_default_1", phone: "7004168809", pass: "5656" },
+      { id: "sap_default_2", phone: "9110127156", pass: "5656" }
+    ];
+    const QUESTIONS_PER_TEST = 20;
+    const POINTS_PER_CORRECT = 5;
+
+    function getDefaultState() {
+      return {
+        screen: "home",
+        currentStudentPhone: null,
+        currentAdminPhone: null,
+        students: [],
+        admins: [],
+        sapAccounts: [...DEFAULT_SAP_ACCOUNTS],
+        courses: [],
+        questions: [],
+        batches: [],
+        settings: {
+          allCoursesDailyLimit: 5,
+          adminDailyLimit: 5
+        },
+        nav: {
+          selectedCourseId: null,
+          selectedSubjectId: null,
+          selectedChapterId: null,
+          sapTab: "make_admin",
+          adminTab: "students",
+          sapSubView: "main",
+          editingSapId: null,
+          confirmDeleteSapId: null
+        },
+        testSession: null
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getDefaultState(),
+          ...parsed,
+          sapAccounts: Array.isArray(parsed.sapAccounts) && parsed.sapAccounts.length
+            ? parsed.sapAccounts
+            : [...DEFAULT_SAP_ACCOUNTS],
+          nav: { ...getDefaultState().nav, ...(parsed.nav || {}) }
+        };
+      } catch {
+        return getDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function downloadHtmlFile() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function goHome() {
+      state.screen = "home";
+      state.currentStudentPhone = null;
+      state.currentAdminPhone = null;
+      state.testSession = null;
+      state.nav.sapSubView = "main";
+      state.nav.editingSapId = null;
+      state.nav.confirmDeleteSapId = null;
+      saveState();
+      render();
+    }
+
+    function getTodayKey() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function buildArpitMathQuestions() {
+      const bank = [
+        ["What is 15 + 28?", "41", "43", "45", "38", "b"],
+        ["What is 64 - 19?", "45", "43", "47", "49", "a"],
+        ["What is 12 × 8?", "86", "92", "96", "104", "c"],
+        ["What is 144 ÷ 12?", "11", "12", "13", "14", "b"],
+        ["What is the square of 15?", "215", "225", "235", "205", "b"],
+        ["What is 25% of 200?", "40", "45", "50", "60", "c"],
+        ["Solve for x: x + 17 = 42", "23", "25", "27", "29", "b"],
+        ["What is 9³?", "81", "243", "729", "6561", "c"],
+        ["Perimeter of a square with side 9 cm?", "18 cm", "27 cm", "36 cm", "81 cm", "c"],
+        ["Area of a rectangle 8 cm by 5 cm?", "13 cm²", "26 cm²", "40 cm²", "80 cm²", "c"],
+        ["What is the LCM of 6 and 8?", "12", "16", "24", "48", "c"],
+        ["What is the HCF of 18 and 24?", "3", "6", "9", "12", "b"],
+        ["What is 3/4 as a percentage?", "50%", "65%", "75%", "80%", "c"],
+        ["Solve: 3x = 27", "6", "7", "8", "9", "d"],
+        ["What is √169?", "11", "12", "13", "14", "c"],
+        ["How many degrees in a right angle?", "45°", "60°", "90°", "180°", "c"],
+        ["What is 100 - (35 + 25)?", "30", "40", "50", "60", "b"],
+        ["Next number in 5, 10, 20, 40, ___?", "50", "60", "70", "80", "d"],
+        ["What is 7 × 13?", "81", "91", "97", "101", "b"],
+        ["Average of 10, 20, and 30?", "15", "20", "25", "30", "b"]
+      ];
+
+      return bank.map((item, idx) => ({
+        id: idx + 1,
+        subject: "math",
+        chapter: "Chapter 1",
+        text: item[0],
+        options: { a: item[1], b: item[2], c: item[3], d: item[4] },
+        answer: item[5]
+      }));
+    }
+
+    function seedArpitCourse() {
+      const seededQuestions = buildArpitMathQuestions();
+      const existingIds = new Set(state.questions.map(q => q.id));
+      seededQuestions.forEach(q => {
+        if (!existingIds.has(q.id)) {
+          state.questions.push(q);
+        }
+      });
+
+      const arpitExists = state.courses.some(c => c.name.toLowerCase() === "arpit");
+      if (!arpitExists) {
+        state.courses.push({
+          id: "course_" + Date.now(),
+          name: "arpit",
+          roleTarget: "student",
+          subjects: [
+            {
+              id: "subj_" + Date.now(),
+              name: "math",
+              questionLimit: 20,
+              chapters: [
+                {
+                  id: "chap_" + Date.now(),
+                  name: "Chapter 1",
+                  questionIds: seededQuestions.map(q => q.id)
+                }
+              ]
+            }
+          ]
+        });
+      }
+      saveState();
+    }
+
+    function render() {
+      const root = document.getElementById("app");
+      if (state.screen === "home") return renderHome(root);
+      if (state.screen === "student_login") return renderStudentLogin(root);
+      if (state.screen === "student_register") return renderStudentRegister(root);
+      if (state.screen === "portal") return renderStudentPortal(root);
+      if (state.screen === "admin_login") return renderAdminLogin(root);
+      if (state.screen === "admin_panel") return renderAdminPanel(root);
+      if (state.screen === "sap_login") return renderSapLogin(root);
+      if (state.screen === "sap_panel") return renderSapPanel(root);
+    }
+
+    function renderHome(root) {
+      root.innerHTML = `
+        <div class="home-wrap">
+          <div class="home-green">
+            <div>
+              <h1>how are you? you can check your brain here</h1>
+              <p>what do you think?</p>
+            </div>
+            <div class="row-actions" style="margin-top:0;">
+              <button class="btn btn-white" id="start-practice-btn">start practice</button>
+              <button class="btn btn-outline" style="color:#fff; border-color:#fff;" id="download-home-btn">Download index.html</button>
+            </div>
+          </div>
+          <div class="home-white">
+            <h2>Student Access</h2>
+            <div class="row-actions">
+              <button class="btn btn-green" id="go-reg-login-btn">Registration / Login</button>
+              <button class="btn btn-outline" id="go-register-btn">Register New Student</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("download-home-btn").onclick = downloadHtmlFile;
+      document.getElementById("start-practice-btn").onclick = () => {
+        state.screen = "student_login";
+        saveState();
+        render();
+      };
+      document.getElementById("go-reg-login-btn").onclick = () => {
+        state.screen = "student_login";
+        saveState();
+        render();
+      };
+      document.getElementById("go-register-btn").onclick = () => {
+        state.screen = "student_register";
+        saveState();
+        render();
+      };
+    }
+
+    function renderStudentLogin(root) {
+      root.innerHTML = `
+        <div class="split-screen">
+          <div class="split-green">
+            <div>
+              <h2>Brain Testing Portal</h2>
+              <p style="margin-top:8px;">Enter your phone number and password to continue.</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <button class="btn btn-white" id="open-sap-btn">SAP (Super Admin Panel)</button>
+              <button class="btn btn-white" id="open-aslk-btn">As-lk</button>
+              <button class="btn btn-outline" style="color:#fff; border-color:#fff;" id="back-home-1">Back to Home</button>
+            </div>
+          </div>
+          <div class="split-white">
+            <h2>Login</h2>
+            <p style="color:var(--muted); margin-bottom:16px;">Don't have an account? <a href="#" id="link-register" style="color:var(--green-dark); font-weight:700;">Register</a></p>
+            <label>Enter your phone number</label>
+            <input type="text" id="login-phone" class="border-input" placeholder="Phone number" />
+            <label>Enter your password</label>
+            <input type="password" id="login-pass" class="border-input" placeholder="Password" />
+            <button class="btn btn-green" id="do-login-btn">Login</button>
+            <div id="login-msg"></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("back-home-1").onclick = goHome;
+      document.getElementById("open-sap-btn").onclick = () => {
+        state.screen = "sap_login";
+        saveState();
+        render();
+      };
+      document.getElementById("open-aslk-btn").onclick = () => {
+        state.screen = "admin_login";
+        saveState();
+        render();
+      };
+      document.getElementById("link-register").onclick = (e) => {
+        e.preventDefault();
+        state.screen = "student_register";
+        saveState();
+        render();
+      };
+      document.getElementById("do-login-btn").onclick = () => {
+        const phone = document.getElementById("login-phone").value.trim();
+        const pass = document.getElementById("login-pass").value;
+        const found = state.students.find(s => s.phone === phone && s.password === pass);
+        if (!found) {
+          document.getElementById("login-msg").innerHTML = `<p class="msg-error">Retry</p>`;
+          return;
+        }
+        state.currentStudentPhone = found.phone;
+        state.screen = "portal";
+        state.nav.selectedCourseId = null;
+        state.nav.selectedSubjectId = null;
+        state.nav.selectedChapterId = null;
+        state.testSession = null;
+        saveState();
+        render();
+      };
+    }
+
+    function renderStudentRegister(root) {
+      root.innerHTML = `
+        <div class="split-screen">
+          <div class="split-green">
+            <div>
+              <h2>New Student Registration</h2>
+              <p style="margin-top:8px;">Create your account to check your brain score.</p>
+            </div>
+            <button class="btn btn-outline" style="color:#fff; border-color:#fff;" id="back-home-2">Back to Home</button>
+          </div>
+          <div class="split-white">
+            <h2>Register</h2>
+            <label>Name</label>
+            <input type="text" id="reg-name" class="border-input" placeholder="Your name" />
+            <label>Mobile number</label>
+            <input type="text" id="reg-phone" class="border-input" placeholder="Mobile number" />
+            <label>Password</label>
+            <input type="password" id="reg-pass" class="border-input" placeholder="Password" />
+            <button class="btn btn-green" id="do-reg-btn">Complete Registration</button>
+            <div id="reg-msg"></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("back-home-2").onclick = goHome;
+      document.getElementById("do-reg-btn").onclick = () => {
+        const name = document.getElementById("reg-name").value.trim();
+        const phone = document.getElementById("reg-phone").value.trim();
+        const password = document.getElementById("reg-pass").value;
+        if (!name || !phone || !password) {
+          document.getElementById("reg-msg").innerHTML = `<p class="msg-error">Retry — fill all fields</p>`;
+          return;
+        }
+        const existing = state.students.find(s => s.phone === phone);
+        if (!existing) {
+          state.students.push({
+            id: "stu_" + Date.now(),
+            name,
+            phone,
+            password,
+            courses: [],
+            credits: 0,
+            dayLimitOverride: null,
+            tests: []
+          });
+        }
+        state.currentStudentPhone = phone;
+        saveState();
+        document.getElementById("reg-msg").innerHTML = `<p class="msg-success" style="font-size:1.3rem;">✓ Registered</p>`;
+        setTimeout(() => {
+          state.screen = "portal";
+          saveState();
+          render();
+        }, 550);
+      };
+    }
+
+    function renderStudentPortal(root) {
+      const student = state.students.find(s => s.phone === state.currentStudentPhone);
+      if (!student) return goHome();
+
+      if (state.testSession) {
+        return renderActiveTest(root, student);
+      }
+
+      const assignedCourses = state.courses.filter(c => student.courses.includes(c.id));
+      const selectedCourse = assignedCourses.find(c => c.id === state.nav.selectedCourseId) || null;
+      const selectedSubject = selectedCourse
+        ? (selectedCourse.subjects || []).find(s => s.id === state.nav.selectedSubjectId) || null
+        : null;
+      const selectedChapter = selectedSubject
+        ? (selectedSubject.chapters || []).find(ch => ch.id === state.nav.selectedChapterId) || null
+        : null;
+
+      let bodyHtml = "";
+
+      if (assignedCourses.length === 0) {
+        bodyHtml = `
+          <div class="card">
+            <h3>No course available</h3>
+            <p style="margin-top:8px; color:var(--muted);">No course available — please contact SAP to get a course assigned.</p>
+          </div>
+        `;
+      } else if (!selectedCourse) {
+        bodyHtml = `
+          <div class="card">
+            <h3>Courses</h3>
+            <div class="grid-2">
+              ${assignedCourses.map(c => `
+                <button class="btn btn-green" onclick="selectCourse('${c.id}')">${escapeHtml(c.name)}</button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (!selectedSubject) {
+        bodyHtml = `
+          <div class="card">
+            <button class="btn btn-outline" onclick="selectCourse(null)" style="margin-bottom:12px;">Back</button>
+            <h3>Course: ${escapeHtml(selectedCourse.name)} — Subjects</h3>
+            <div class="grid-2">
+              ${(selectedCourse.subjects || []).map(sub => `
+                <button class="btn btn-green" onclick="selectSubject('${sub.id}')">${escapeHtml(sub.name)}</button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (!selectedChapter) {
+        bodyHtml = `
+          <div class="card">
+            <button class="btn btn-outline" onclick="selectSubject(null)" style="margin-bottom:12px;">Back</button>
+            <h3>Subject: ${escapeHtml(selectedSubject.name)} — Chapters</h3>
+            <div class="grid-2">
+              ${(selectedSubject.chapters || []).map(ch => `
+                <button class="btn btn-green" onclick="selectChapter('${ch.id}')">${escapeHtml(ch.name)}</button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="card">
+            <h3>${escapeHtml(selectedCourse.name)} / ${escapeHtml(selectedSubject.name)} / ${escapeHtml(selectedChapter.name)}</h3>
+            <p style="margin-top:8px; color:var(--muted);">20 questions per test • 5% for each correct question • Credits: <strong>${student.credits}</strong></p>
+            <div class="row-actions">
+              <button class="btn btn-outline" onclick="selectChapter(null)">Back</button>
+              <button class="btn btn-green" onclick="startChapterTest('${selectedCourse.id}', '${selectedSubject.id}', '${selectedChapter.id}')">Go to Test</button>
+            </div>
+            <div id="test-gate-msg"></div>
+          </div>
+        `;
+      }
+
+      const historyRows = (student.tests || []).map(t => `
+        <tr>
+          <td>${escapeHtml(t.courseName)}</td>
+          <td>${escapeHtml(t.subjectName)}</td>
+          <td>${escapeHtml(t.chapterName)}</td>
+          <td>${t.correctCount} / ${t.totalQuestions}</td>
+          <td><strong>${t.scorePercent}%</strong></td>
+        </tr>
+      `).join("");
+
+      root.innerHTML = `
+        <div class="container">
+          <div class="topbar">
+            <div>
+              <strong>Student: ${escapeHtml(student.name)}</strong> (${escapeHtml(student.phone)}) • Credits: <strong>${student.credits}</strong>
+            </div>
+            <button class="btn btn-outline" id="stu-logout">Logout</button>
+          </div>
+          ${bodyHtml}
+          <div class="card">
+            <h3>Completed Tests</h3>
+            <table>
+              <thead>
+                <tr><th>Course</th><th>Subject</th><th>Chapter</th><th>Correct</th><th>Score</th></tr>
+              </thead>
+              <tbody>
+                ${historyRows || `<tr><td colspan="5" style="color:var(--muted);">No tests taken yet.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("stu-logout").onclick = goHome;
+    }
+
+    window.selectCourse = (id) => {
+      state.nav.selectedCourseId = id;
+      state.nav.selectedSubjectId = null;
+      state.nav.selectedChapterId = null;
+      saveState();
+      render();
+    };
+
+    window.selectSubject = (id) => {
+      state.nav.selectedSubjectId = id;
+      state.nav.selectedChapterId = null;
+      saveState();
+      render();
+    };
+
+    window.selectChapter = (id) => {
+      state.nav.selectedChapterId = id;
+      saveState();
+      render();
+    };
+
+    window.startChapterTest = (courseId, subjectId, chapterId) => {
+      const student = state.students.find(s => s.phone === state.currentStudentPhone);
+      const msgEl = document.getElementById("test-gate-msg");
+
+      if (!student || student.credits <= 0) {
+        if (msgEl) msgEl.innerHTML = `<p class="msg-error">Without credit no test is allowed. Ask SAP to give credit.</p>`;
+        return;
+      }
+
+      const today = getTodayKey();
+      const todayCount = (student.tests || []).filter(t => t.date === today).length;
+      const limit = student.dayLimitOverride ?? state.settings.allCoursesDailyLimit;
+      if (todayCount >= limit) {
+        if (msgEl) msgEl.innerHTML = `<p class="msg-error">Daily test limit (${limit}) reached for today.</p>`;
+        return;
+      }
+
+      const course = state.courses.find(c => c.id === courseId);
+      const subject = course?.subjects.find(s => s.id === subjectId);
+      const chapter = subject?.chapters.find(ch => ch.id === chapterId);
+
+      const pool = state.questions.filter(q =>
+        (chapter?.questionIds || []).includes(q.id) ||
+        q.subject.toLowerCase() === (subject?.name || "").toLowerCase()
+      );
+
+      if (pool.length === 0) {
+        if (msgEl) msgEl.innerHTML = `<p class="msg-error">No questions available in this chapter yet.</p>`;
+        return;
+      }
+
+      const selectedQuestions = pool.slice(0, QUESTIONS_PER_TEST);
+      state.testSession = {
+        courseId,
+        subjectId,
+        chapterId,
+        courseName: course.name,
+        subjectName: subject.name,
+        chapterName: chapter.name,
+        questions: selectedQuestions,
+        index: 0,
+        answers: {}
+      };
+      saveState();
+      render();
+    };
+
+    function renderActiveTest(root, student) {
+      const ts = state.testSession;
+      const q = ts.questions[ts.index];
+      const chosen = ts.answers[q.id] || null;
+      const isLast = ts.index === ts.questions.length - 1;
+
+      root.innerHTML = `
+        <div class="container">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <strong>${escapeHtml(ts.courseName)} • ${escapeHtml(ts.subjectName)} • ${escapeHtml(ts.chapterName)}</strong>
+              <span>Question ${ts.index + 1} of ${ts.questions.length} (${POINTS_PER_CORRECT}% each)</span>
+            </div>
+            <h3 style="margin-bottom:14px;">${q.id}. ${escapeHtml(q.text)}</h3>
+            ${["a", "b", "c", "d"].map(opt => `
+              <button class="option-btn ${chosen === opt ? "selected" : ""}" onclick="pickOption('${q.id}', '${opt}')">
+                <strong>${opt.toUpperCase()}.</strong> ${escapeHtml(q.options[opt])}
+              </button>
+            `).join("")}
+            <div class="row-actions" style="margin-top:16px;">
+              <button class="btn btn-outline" onclick="cancelTest()">Quit</button>
+              ${chosen ? `<button class="btn btn-green" onclick="nextQuestion()">${isLast ? "Submit Test" : "Next"}</button>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.pickOption = (qid, opt) => {
+      state.testSession.answers[qid] = opt;
+      saveState();
+      render();
+    };
+
+    window.cancelTest = () => {
+      state.testSession = null;
+      saveState();
+      render();
+    };
+
+    window.nextQuestion = () => {
+      const ts = state.testSession;
+      if (ts.index < ts.questions.length - 1) {
+        ts.index += 1;
+        saveState();
+        render();
+        return;
+      }
+
+      let correctCount = 0;
+      ts.questions.forEach(q => {
+        if (ts.answers[q.id] === q.answer) correctCount += 1;
+      });
+      const scorePercent = Math.min(100, correctCount * POINTS_PER_CORRECT);
+
+      const student = state.students.find(s => s.phone === state.currentStudentPhone);
+      if (student) {
+        student.credits = Math.max(0, student.credits - 1);
+        student.tests.push({
+          id: "test_" + Date.now(),
+          date: getTodayKey(),
+          courseId: ts.courseId,
+          subjectId: ts.subjectId,
+          chapterId: ts.chapterId,
+          courseName: ts.courseName,
+          subjectName: ts.subjectName,
+          chapterName: ts.chapterName,
+          correctCount,
+          totalQuestions: ts.questions.length,
+          scorePercent
+        });
+      }
+      state.testSession = null;
+      saveState();
+      render();
+    };
+
+    function renderAdminLogin(root) {
+      root.innerHTML = `
+        <div class="split-screen">
+          <div class="split-green">
+            <div>
+              <h2>As-lk Admin Access</h2>
+              <p style="margin-top:8px;">Enter an admin number created by SAP.</p>
+            </div>
+            <button class="btn btn-outline" style="color:#fff; border-color:#fff;" id="adm-back-home">Back to Home</button>
+          </div>
+          <div class="split-white">
+            <h2>Admin Number</h2>
+            <input type="text" id="adm-phone-input" class="border-input" placeholder="Admin mobile number" />
+            <button class="btn btn-green" id="adm-enter-btn">Continue</button>
+            <div id="adm-err"></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("adm-back-home").onclick = goHome;
+      document.getElementById("adm-enter-btn").onclick = () => {
+        const phone = document.getElementById("adm-phone-input").value.trim();
+        const found = state.admins.find(a => a.phone === phone);
+        if (!found) {
+          document.getElementById("adm-err").innerHTML = `<p class="msg-error">Unauthorized admin number</p>`;
+          return;
+        }
+        state.currentAdminPhone = found.phone;
+        state.nav.adminTab = "students";
+        state.screen = "admin_panel";
+        saveState();
+        render();
+      };
+    }
+
+    function renderAdminPanel(root) {
+      const admin = state.admins.find(a => a.phone === state.currentAdminPhone);
+      if (!admin) return goHome();
+
+      const tab = state.nav.adminTab;
+      let content = "";
+
+      if (tab === "students") {
+        content = `
+          <div class="card">
+            <h3>See All Students (Read Only)</h3>
+            <table>
+              <thead><tr><th>ID</th><th>Mobile Number</th><th>Password</th></tr></thead>
+              <tbody>
+                ${state.students.map(s => `
+                  <tr><td>${escapeHtml(s.id)}</td><td>${escapeHtml(s.phone)}</td><td>${escapeHtml(s.password)}</td></tr>
+                `).join("") || `<tr><td colspan="3">No students</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === "view_q") {
+        content = renderQuestionListCard(false);
+      } else if (tab === "edit_q") {
+        content = renderQuestionListCard(true);
+      } else if (tab === "delete_q") {
+        content = renderQuestionListCard(false, true);
+      }
+
+      root.innerHTML = `
+        <div class="container">
+          <div class="topbar">
+            <div><strong>Admin Panel</strong> (${escapeHtml(admin.name || admin.phone)})</div>
+            <button class="btn btn-outline" id="adm-logout">Back to Home</button>
+          </div>
+          <div class="panel-layout">
+            <div class="sidebar">
+              <button class="side-btn ${tab === "students" ? "active" : ""}" onclick="setAdminTab('students')">see all student and not change any thing</button>
+              <button class="side-btn ${tab === "view_q" ? "active" : ""}" onclick="setAdminTab('view_q')">view question</button>
+              <button class="side-btn ${tab === "edit_q" ? "active" : ""}" onclick="setAdminTab('edit_q')">change question</button>
+              <button class="side-btn ${tab === "delete_q" ? "active" : ""}" onclick="setAdminTab('delete_q')">delete question</button>
+            </div>
+            <div>${content}</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("adm-logout").onclick = goHome;
+    }
+
+    window.setAdminTab = (tab) => {
+      state.nav.adminTab = tab;
+      saveState();
+      render();
+    };
+
+    function renderQuestionListCard(allowEdit, allowDelete = false) {
+      return `
+        <div class="card">
+          <h3>Questions (${state.questions.length})</h3>
+          <table>
+            <thead><tr><th>ID</th><th>Subject</th><th>Chapter</th><th>Question</th><th>Ans</th>${(allowEdit || allowDelete) ? "<th>Action</th>" : ""}</tr></thead>
+            <tbody>
+              ${state.questions.map(q => `
+                <tr>
+                  <td>${q.id}</td>
+                  <td>${escapeHtml(q.subject)}</td>
+                  <td>${escapeHtml(q.chapter)}</td>
+                  <td>${escapeHtml(q.text)}</td>
+                  <td>${q.answer.toUpperCase()}</td>
+                  ${(allowEdit || allowDelete) ? `
+                    <td>
+                      ${allowEdit ? `<button class="btn btn-outline" onclick="editQuestionPrompt(${q.id})">Edit</button>` : ""}
+                      ${allowDelete ? `<button class="btn btn-danger" onclick="deleteQuestionById(${q.id})">Delete</button>` : ""}
+                    </td>
+                  ` : ""}
+                </tr>
+              `).join("") || `<tr><td colspan="6">No questions</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    window.editQuestionPrompt = (id) => {
+      const q = state.questions.find(item => item.id === id);
+      if (!q) return;
+      const nextText = prompt("Question text:", q.text);
+      if (nextText === null) return;
+      const nextAns = prompt("Correct answer (a, b, c, d):", q.answer);
+      if (nextAns === null) return;
+      q.text = nextText.trim() || q.text;
+      if (["a", "b", "c", "d"].includes(nextAns.trim().toLowerCase())) {
+        q.answer = nextAns.trim().toLowerCase();
+      }
+      saveState();
+      render();
+    };
+
+    window.deleteQuestionById = (id) => {
+      state.questions = state.questions.filter(item => item.id !== id);
+      saveState();
+      render();
+    };
+
+    function renderSapLogin(root) {
+      root.innerHTML = `
+        <div class="split-screen">
+          <div class="split-green">
+            <div>
+              <h2>Super Admin Panel (SAP)</h2>
+              <p style="margin-top:8px;">Restricted SAP authentication.</p>
+            </div>
+            <button class="btn btn-outline" style="color:#fff; border-color:#fff;" id="sap-back-home">Back to Home</button>
+          </div>
+          <div class="split-white">
+            <h2>SAP Login</h2>
+            <label>Enter SAP number</label>
+            <input type="text" id="sap-phone" class="border-input" placeholder="Phone number" />
+            <label>Enter SAP password</label>
+            <input type="password" id="sap-pass" class="border-input" placeholder="Password" />
+            <button class="btn btn-green" id="sap-login-btn">Login to SAP</button>
+            <div id="sap-login-err"></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("sap-back-home").onclick = goHome;
+      document.getElementById("sap-login-btn").onclick = () => {
+        const phone = document.getElementById("sap-phone").value.trim();
+        const pass = document.getElementById("sap-pass").value;
+        const allowed = state.sapAccounts.some(acc => acc.phone === phone && acc.pass === pass);
+        if (!allowed) {
+          document.getElementById("sap-login-err").innerHTML = `<p class="msg-error">Retry — invalid SAP credentials</p>`;
+          return;
+        }
+        state.screen = "sap_panel";
+        state.nav.sapTab = "make_admin";
+        state.nav.sapSubView = "main";
+        state.nav.editingSapId = null;
+        state.nav.confirmDeleteSapId = null;
+        saveState();
+        render();
+      };
+    }
+
+    function renderAddSapAndEditScreen() {
+      const editingSap = state.sapAccounts.find(acc => acc.id === state.nav.editingSapId) || null;
+      const confirmDeleteSap = state.sapAccounts.find(acc => acc.id === state.nav.confirmDeleteSapId) || null;
+
+      return `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+            <h3>Add SAP and Edit</h3>
+            <button class="btn btn-outline" onclick="backToSapMain()">Back to SAP</button>
+          </div>
+
+          <label>1st Box — Enter Mobile Number</label>
+          <input type="text" id="sap-new-phone" class="border-input" placeholder="Enter mobile number" />
+
+          <label>2nd Box — Enter Password</label>
+          <input type="password" id="sap-new-pass" class="border-input" placeholder="Enter password" />
+
+          <button class="btn btn-green" id="create-sap-acc-btn">Add SAP</button>
+          <div id="sap-acc-msg"></div>
+
+          ${confirmDeleteSap ? `
+            <div class="card" style="margin-top:14px; background:#fef2f2; border-color:#fecaca;">
+              <p>Delete SAP account <strong>${escapeHtml(confirmDeleteSap.phone)}</strong>?</p>
+              <div class="row-actions">
+                <button class="btn btn-danger" onclick="confirmDeleteSapAccount('${confirmDeleteSap.id}')">Yes</button>
+                <button class="btn btn-outline" onclick="cancelDeleteSapAccount()">No</button>
+              </div>
+            </div>
+          ` : ""}
+
+          ${editingSap ? `
+            <div class="card" style="margin-top:14px; background:#f0fdf4; border-color:#bbf7d0;">
+              <h4>Edit SAP (${escapeHtml(editingSap.phone)})</h4>
+              <label>Change Password</label>
+              <input type="text" id="sap-change-pass-input" class="border-input" value="${escapeHtml(editingSap.pass)}" placeholder="Change password" />
+              <div class="row-actions">
+                <button class="btn btn-green" onclick="saveSapPasswordChange('${editingSap.id}')">Save Password</button>
+                <button class="btn btn-outline" onclick="cancelSapEdit()">Cancel</button>
+              </div>
+            </div>
+          ` : ""}
+
+          <h4 style="margin-top:22px;">SAP Accounts</h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Mobile Number</th>
+                <th>Password</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${state.sapAccounts.map(acc => `
+                <tr>
+                  <td>${escapeHtml(acc.phone)}</td>
+                  <td>${escapeHtml(acc.pass)}</td>
+                  <td>
+                    <div class="row-actions" style="margin-top:0;">
+                      <button class="btn btn-outline" onclick="openEditSapPassword('${acc.id}')">Edit</button>
+                      <button class="btn btn-danger" onclick="promptDeleteSapAccount('${acc.id}')">Delete</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    window.openAddSapAndEdit = () => {
+      state.nav.sapSubView = "add_sap_edit";
+      state.nav.editingSapId = null;
+      state.nav.confirmDeleteSapId = null;
+      saveState();
+      render();
+    };
+
+    window.backToSapMain = () => {
+      state.nav.sapSubView = "main";
+      state.nav.editingSapId = null;
+      state.nav.confirmDeleteSapId = null;
+      saveState();
+      render();
+    };
+
+    window.openEditSapPassword = (sapId) => {
+      state.nav.editingSapId = sapId;
+      state.nav.confirmDeleteSapId = null;
+      saveState();
+      render();
+    };
+
+    window.cancelSapEdit = () => {
+      state.nav.editingSapId = null;
+      saveState();
+      render();
+    };
+
+    window.saveSapPasswordChange = (sapId) => {
+      const nextPass = document.getElementById("sap-change-pass-input")?.value;
+      const target = state.sapAccounts.find(acc => acc.id === sapId);
+      if (!target || !nextPass) return;
+      target.pass = nextPass;
+      state.nav.editingSapId = null;
+      saveState();
+      render();
+    };
+
+    window.promptDeleteSapAccount = (sapId) => {
+      state.nav.confirmDeleteSapId = sapId;
+      state.nav.editingSapId = null;
+      saveState();
+      render();
+    };
+
+    window.cancelDeleteSapAccount = () => {
+      state.nav.confirmDeleteSapId = null;
+      saveState();
+      render();
+    };
+
+    window.confirmDeleteSapAccount = (sapId) => {
+      if (state.sapAccounts.length <= 1) {
+        alert("At least one SAP account must remain.");
+        state.nav.confirmDeleteSapId = null;
+        saveState();
+        render();
+        return;
+      }
+      state.sapAccounts = state.sapAccounts.filter(acc => acc.id !== sapId);
+      state.nav.confirmDeleteSapId = null;
+      saveState();
+      render();
+    };
+
+    function renderSapPanel(root) {
+      const tab = state.nav.sapTab;
+      let body = "";
+
+      if (state.nav.sapSubView === "add_sap_edit") {
+        body = renderAddSapAndEditScreen();
+      } else if (tab === "make_admin") {
+        body = `
+          <div class="card">
+            <h3>Make Admin</h3>
+            <label>Admin Mobile Number</label>
+            <input type="text" id="new-admin-phone" class="border-input" placeholder="Enter mobile number" />
+            <label>Admin Name</label>
+            <input type="text" id="new-admin-name" class="border-input" placeholder="Admin name" />
+            <button class="btn btn-green" id="ask-confirm-admin">Create Admin</button>
+            <div id="admin-confirm-box"></div>
+          </div>
+        `;
+      } else if (tab === "make_question") {
+        body = `
+          <div class="card">
+            <h3>Make MCQ Question (A, B, C, D)</h3>
+            <label>Subject</label>
+            <input type="text" id="mq-subject" class="border-input" placeholder="e.g. math" />
+            <label>Chapter</label>
+            <input type="text" id="mq-chapter" class="border-input" placeholder="e.g. Chapter 1" />
+            <label>Question</label>
+            <input type="text" id="mq-text" class="border-input" placeholder="Enter question" />
+            <div class="grid-2">
+              <input type="text" id="mq-a" class="border-input" placeholder="Option A" />
+              <input type="text" id="mq-b" class="border-input" placeholder="Option B" />
+              <input type="text" id="mq-c" class="border-input" placeholder="Option C" />
+              <input type="text" id="mq-d" class="border-input" placeholder="Option D" />
+            </div>
+            <label>Answer (a, b, c, or d)</label>
+            <input type="text" id="mq-ans" class="border-input" placeholder="a / b / c / d" />
+            <button class="btn btn-green" id="save-mq-btn">Save Question</button>
+            <div id="mq-status"></div>
+          </div>
+        `;
+      } else if (tab === "edit_delete_question") {
+        body = `
+          <div class="card">
+            <h3>Edit or Delete Question (By Subject, Chapter & Question ID)</h3>
+            <table>
+              <thead><tr><th>Question ID</th><th>Subject</th><th>Chapter</th><th>Question</th><th>Answer</th><th>Actions</th></tr></thead>
+              <tbody>
+                ${state.questions.map(q => `
+                  <tr>
+                    <td>${q.id}</td>
+                    <td>${escapeHtml(q.subject)}</td>
+                    <td>${escapeHtml(q.chapter)}</td>
+                    <td>${escapeHtml(q.text)}</td>
+                    <td>${q.answer.toUpperCase()}</td>
+                    <td>
+                      <button class="btn btn-outline" onclick="editQuestionPrompt(${q.id})">Edit</button>
+                      <button class="btn btn-danger" onclick="deleteQuestionById(${q.id})">Delete</button>
+                    </td>
+                  </tr>
+                `).join("") || `<tr><td colspan="6">No questions</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === "students_courses") {
+        body = `
+          <div class="card">
+            <h3>View All Students & Give Course + Days</h3>
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Mobile</th><th>Password</th><th>Credits</th><th>Assigned Courses</th><th>Give Course</th><th>Days Limit</th></tr>
+              </thead>
+              <tbody>
+                ${state.students.map(s => {
+                  const courseOpts = state.courses.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
+                  return `
+                    <tr>
+                      <td>${escapeHtml(s.id)}</td>
+                      <td>${escapeHtml(s.phone)}</td>
+                      <td>${escapeHtml(s.password)}</td>
+                      <td>${s.credits}</td>
+                      <td>${s.courses.map(cid => escapeHtml(state.courses.find(c => c.id === cid)?.name || cid)).join(", ") || "None"}</td>
+                      <td>
+                        <select id="assign-c-${s.phone}" style="padding:6px;">${courseOpts || `<option value="">No course</option>`}</select>
+                        <button class="btn btn-green" onclick="assignCourseToStudent('${s.phone}')">Give Course</button>
+                      </td>
+                      <td>
+                        <input type="number" id="days-${s.phone}" placeholder="Days" style="width:70px; padding:6px;" value="${s.dayLimitOverride ?? ""}" />
+                        <button class="btn btn-outline" onclick="setStudentDays('${s.phone}')">Set Days</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join("") || `<tr><td colspan="7">No students yet</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === "make_course") {
+        body = `
+          <div class="card">
+            <h3>Make Course (4 Boxes)</h3>
+            <label>1st Box — Course Name</label>
+            <input type="text" id="mc-name" class="border-input" placeholder="Course name" />
+            <label>2nd Box — How many subjects & question limit (e.g. 2:20)</label>
+            <input type="text" id="mc-sub-limit" class="border-input" placeholder="Subjects count & question limit" />
+            <label>3rd Box — Make for SAP, AP, or Student</label>
+            <input type="text" id="mc-role" class="border-input" placeholder="sap / ap / student" />
+            <label>4th Box — Make Subject Name</label>
+            <input type="text" id="mc-subject" class="border-input" placeholder="Subject name" />
+            <button class="btn btn-green" id="create-course-btn">Create Course</button>
+            <div id="mc-msg"></div>
+          </div>
+        `;
+      } else if (tab === "edit_delete_course") {
+        body = `
+          <div class="card">
+            <h3>Edit or Delete Course</h3>
+            <table>
+              <thead><tr><th>Course Name</th><th>Subjects</th><th>Role</th><th>Actions</th></tr></thead>
+              <tbody>
+                ${state.courses.map(c => `
+                  <tr>
+                    <td>${escapeHtml(c.name)}</td>
+                    <td>${(c.subjects || []).map(s => escapeHtml(s.name)).join(", ") || "None"}</td>
+                    <td>${escapeHtml(c.roleTarget || "student")}</td>
+                    <td>
+                      <button class="btn btn-outline" onclick="startEditCourse('${c.id}')">Edit</button>
+                      <button class="btn btn-danger" onclick="deleteCourseById('${c.id}')">Delete</button>
+                    </td>
+                  </tr>
+                `).join("") || `<tr><td colspan="4">No courses</td></tr>`}
+              </tbody>
+            </table>
+            <div id="course-edit-area"></div>
+          </div>
+        `;
+      } else if (tab === "edit_delete_admin") {
+        body = `
+          <div class="card">
+            <h3>Delete or Edit Admins</h3>
+            <table>
+              <thead><tr><th>Name</th><th>Number</th><th>Actions</th></tr></thead>
+              <tbody>
+                ${state.admins.map(a => `
+                  <tr>
+                    <td>${escapeHtml(a.name || "")}</td>
+                    <td>${escapeHtml(a.phone)}</td>
+                    <td>
+                      <button class="btn btn-outline" onclick="startEditAdmin('${a.phone}')">Edit</button>
+                      <button class="btn btn-danger" onclick="askDeleteAdmin('${a.phone}')">Delete</button>
+                    </td>
+                  </tr>
+                `).join("") || `<tr><td colspan="3">No admins</td></tr>`}
+              </tbody>
+            </table>
+            <div id="admin-edit-area"></div>
+          </div>
+        `;
+      } else if (tab === "batch") {
+        body = `
+          <div class="card">
+            <h3>Make Batch or Delete (6 Boxes)</h3>
+            <label>1st Box — Batch Name</label>
+            <input type="text" id="b-name" class="border-input" placeholder="Batch name" />
+            <label>2nd Box — Add Course Name</label>
+            <input type="text" id="b-course" class="border-input" placeholder="Course name" />
+            <label>3rd Box — Add Student Mobile Number</label>
+            <input type="text" id="b-student" class="border-input" placeholder="Student mobile" />
+            <label>4th Box — Add Subject to Batch Course</label>
+            <input type="text" id="b-subject" class="border-input" placeholder="Subject name" />
+            <label>5th Box — SAP ID (Numbers Only)</label>
+            <input type="text" id="b-sap-id" class="border-input" placeholder="Numeric SAP ID" />
+            <label>6th Box — Fixed Credit Per Student</label>
+            <input type="number" id="b-credit" class="border-input" placeholder="Fixed credit" />
+            <button class="btn btn-green" id="save-batch-btn">Create Batch</button>
+            <div id="batch-msg"></div>
+
+            <h4 style="margin-top:24px;">Existing Batches</h4>
+            <table>
+              <thead><tr><th>Batch</th><th>Course</th><th>Subject</th><th>Students</th><th>SAP ID</th><th>Credit</th><th>Delete</th></tr></thead>
+              <tbody>
+                ${state.batches.map(b => `
+                  <tr>
+                    <td>${escapeHtml(b.name)}</td>
+                    <td>${escapeHtml(b.courseName)}</td>
+                    <td>${escapeHtml(b.subjectName)}</td>
+                    <td>${(b.studentPhones || []).join(", ")}</td>
+                    <td>${escapeHtml(b.sapId)}</td>
+                    <td>${b.fixedCredit}</td>
+                    <td><button class="btn btn-danger" onclick="deleteBatch('${b.id}')">Delete</button></td>
+                  </tr>
+                `).join("") || `<tr><td colspan="7">No batches</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === "day_limit") {
+        body = `
+          <div class="card">
+            <h3>Change Daily Test Limit</h3>
+            <label>1st Box — How many tests in one day limit for all courses</label>
+            <input type="number" id="lim-all" class="border-input" value="${state.settings.allCoursesDailyLimit}" />
+            <label>2nd Box — Limit for AP (Admin Panel)</label>
+            <input type="number" id="lim-ap" class="border-input" value="${state.settings.adminDailyLimit}" />
+            <button class="btn btn-green" id="save-limits-btn">Save Limits</button>
+            <div id="lim-msg"></div>
+          </div>
+        `;
+      } else if (tab === "edit_exams") {
+        body = `
+          <div class="card">
+            <h3>Edit Student Exams</h3>
+            <label>Student Mobile Number</label>
+            <input type="text" id="exam-stu-phone" class="border-input" placeholder="Enter student mobile" />
+            <button class="btn btn-green" id="load-stu-exams-btn">Load Exams</button>
+            <div id="stu-exams-list"></div>
+          </div>
+        `;
+      } else if (tab === "credits") {
+        body = `
+          <div class="card">
+            <h3>Give Credit to Students</h3>
+            <label>Student Mobile Number</label>
+            <input type="text" id="cred-phone" class="border-input" placeholder="Student mobile" />
+            <label>Credits to Add</label>
+            <input type="number" id="cred-amount" class="border-input" placeholder="e.g. 5" />
+            <button class="btn btn-green" id="give-cred-btn">Give Credit</button>
+            <div id="cred-msg"></div>
+          </div>
+        `;
+      }
+
+      root.innerHTML = `
+        <div class="container">
+          <div class="topbar">
+            <div><strong>Super Admin Panel (SAP)</strong></div>
+            <div class="row-actions" style="margin-top:0;">
+              <button class="btn btn-green" onclick="openAddSapAndEdit()">add sap and edit</button>
+              <button class="btn btn-green" id="seed-arpit-btn">Seed Course 'arpit' (Math, 20 Questions)</button>
+              <button class="btn btn-outline" id="download-sap-btn">Download index.html</button>
+              <button class="btn btn-outline" id="sap-logout-btn">Logout</button>
+            </div>
+          </div>
+          <div id="seed-banner"></div>
+          <div class="panel-layout">
+            <div class="sidebar">
+              <button class="side-btn ${state.nav.sapSubView === "add_sap_edit" ? "active" : ""}" onclick="openAddSapAndEdit()">add sap and edit</button>
+              <button class="side-btn ${state.nav.sapSubView === "main" && tab === "make_admin" ? "active" : ""}" onclick="setSapTab('make_admin')">make admin</button>
+              <button class="side-btn ${state.nav.sapSubView === "main" && tab === "make_question" ? "active" : ""}" onclick="setSapTab('make_question')">make question</button>
+              <button class="side-btn ${state.nav.sapSubView === "main" && tab === "edit_delete_question" ? "active" : ""}" onclick="setSapTab('edit_delete_question')">edit question / delete question</button>
+              <button class="side-btn ${state.nav.sapSubView === "main" && tab === "students_courses" ? "active" : ""}" onclick="setSapTab('students_courses')">view all student and give cource</button>
+              <button class="side-btn ${state.nav.sapSubView === "main" && tab === "make_course" ? "active" : ""}" onclick="setSapTab('make_course')">make cource</button>
+              <button class="side-btn ${state.nav.sapSubView === "main" && tab === "edit_delete_course" ? "active" : ""}" onclick="setSapTab('edit_delete_course')">edit or delete cource</button>
+              <button class="side-btn ${state.nav.sapSubView === "main" && tab === "edit_delete_admin" ? "active" : ""}" onclick="setSapTab('edit_delete_admin')">delete or edit admins</button>
+              <button class="side-btn ${state.nav.sapSubView === "main" && tab === "batch" ? "active" : ""}" onclick="setSapTab('batch')">make batch or delete</button>
+              <button class="side-btn ${state.nav.sapSubView === "main" && tab === "day_limit" ? "active" : ""}" onclick="setSapTab('day_limit')">change the test limit in one day</button>
+              <button class="side-btn ${state.nav.sapSubView === "main" && tab === "edit_exams" ? "active" : ""}" onclick="setSapTab('edit_exams')">edit students exams</button>
+              <button class="side-btn ${state.nav.sapSubView === "main" && tab === "credits" ? "active" : ""}" onclick="setSapTab('credits')">give credit to students</button>
+            </div>
+            <div>${body}</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("download-sap-btn").onclick = downloadHtmlFile;
+      document.getElementById("sap-logout-btn").onclick = goHome;
+      document.getElementById("seed-arpit-btn").onclick = () => {
+        seedArpitCourse();
+        document.getElementById("seed-banner").innerHTML = `<div class="card"><p class="msg-success">Course "arpit" seeded with subject "math" and 20 questions.</p></div>`;
+      };
+
+      if (state.nav.sapSubView === "add_sap_edit") {
+        wireAddSapAndEditEvents();
+      } else {
+        wireSapTabEvents(tab);
+      }
+    }
+
+    function wireAddSapAndEditEvents() {
+      const addBtn = document.getElementById("create-sap-acc-btn");
+      if (!addBtn) return;
+      addBtn.onclick = () => {
+        const phone = document.getElementById("sap-new-phone").value.trim();
+        const pass = document.getElementById("sap-new-pass").value;
+        const msgEl = document.getElementById("sap-acc-msg");
+        if (!phone || !pass) {
+          msgEl.innerHTML = `<p class="msg-error">Enter both mobile number and password.</p>`;
+          return;
+        }
+        if (state.sapAccounts.some(acc => acc.phone === phone)) {
+          msgEl.innerHTML = `<p class="msg-error">SAP mobile number already exists.</p>`;
+          return;
+        }
+        state.sapAccounts.push({
+          id: "sap_" + Date.now(),
+          phone,
+          pass
+        });
+        saveState();
+        render();
+      };
+    }
+
+    window.setSapTab = (tab) => {
+      state.nav.sapSubView = "main";
+      state.nav.sapTab = tab;
+      saveState();
+      render();
+    };
+
+    function wireSapTabEvents(tab) {
+      if (tab === "make_admin") {
+        document.getElementById("ask-confirm-admin").onclick = () => {
+          const phone = document.getElementById("new-admin-phone").value.trim();
+          const name = document.getElementById("new-admin-name").value.trim() || "Admin";
+          if (!phone) return;
+          document.getElementById("admin-confirm-box").innerHTML = `
+            <p style="margin-top:10px;">Sure you want to make <strong>${escapeHtml(phone)}</strong> an admin?</p>
+            <div class="row-actions">
+              <button class="btn btn-green" id="confirm-admin-yes">Yes</button>
+              <button class="btn btn-outline" id="confirm-admin-no">No</button>
+            </div>
+          `;
+          document.getElementById("confirm-admin-yes").onclick = () => {
+            if (!state.admins.some(a => a.phone === phone)) {
+              state.admins.push({ id: "adm_" + Date.now(), name, phone, adminCode: "As-lk" });
+            }
+            saveState();
+            render();
+          };
+          document.getElementById("confirm-admin-no").onclick = () => {
+            document.getElementById("admin-confirm-box").innerHTML = "";
+          };
+        };
+      }
+
+      if (tab === "make_question") {
+        document.getElementById("save-mq-btn").onclick = () => {
+          const subject = document.getElementById("mq-subject").value.trim();
+          const chapter = document.getElementById("mq-chapter").value.trim();
+          const text = document.getElementById("mq-text").value.trim();
+          const a = document.getElementById("mq-a").value.trim();
+          const b = document.getElementById("mq-b").value.trim();
+          const c = document.getElementById("mq-c").value.trim();
+          const d = document.getElementById("mq-d").value.trim();
+          const answer = document.getElementById("mq-ans").value.trim().toLowerCase();
+          if (!subject || !chapter || !text || !a || !b || !c || !d || !["a", "b", "c", "d"].includes(answer)) {
+            document.getElementById("mq-status").innerHTML = `<p class="msg-error">Fill question, chapter, subject, A/B/C/D options, and valid answer.</p>`;
+            return;
+          }
+          const nextId = state.questions.length ? Math.max(...state.questions.map(x => x.id)) + 1 : 1;
+          state.questions.push({ id: nextId, subject, chapter, text, options: { a, b, c, d }, answer });
+          saveState();
+          document.getElementById("mq-status").innerHTML = `<p class="msg-success">Question #${nextId} added.</p>`;
+        };
+      }
+
+      if (tab === "make_course") {
+        document.getElementById("create-course-btn").onclick = () => {
+          const name = document.getElementById("mc-name").value.trim();
+          const subLimitRaw = document.getElementById("mc-sub-limit").value.trim();
+          const roleTarget = document.getElementById("mc-role").value.trim().toLowerCase() || "student";
+          const subjectName = document.getElementById("mc-subject").value.trim();
+          if (!name || !subjectName) {
+            document.getElementById("mc-msg").innerHTML = `<p class="msg-error">Course name and subject name are required.</p>`;
+            return;
+          }
+          const limitNum = parseInt(subLimitRaw.split(":")[1] || subLimitRaw, 10) || 20;
+          state.courses.push({
+            id: "course_" + Date.now(),
+            name,
+            roleTarget,
+            subjects: [
+              {
+                id: "subj_" + Date.now(),
+                name: subjectName,
+                questionLimit: limitNum,
+                chapters: [{ id: "chap_" + Date.now(), name: "Chapter 1", questionIds: [] }]
+              }
+            ]
+          });
+          saveState();
+          document.getElementById("mc-msg").innerHTML = `<p class="msg-success">Course "${escapeHtml(name)}" created.</p>`;
+        };
+      }
+
+      if (tab === "batch") {
+        document.getElementById("save-batch-btn").onclick = () => {
+          const name = document.getElementById("b-name").value.trim();
+          const courseName = document.getElementById("b-course").value.trim();
+          const studentPhones = document.getElementById("b-student").value.split(",").map(s => s.trim()).filter(Boolean);
+          const subjectName = document.getElementById("b-subject").value.trim();
+          const sapId = document.getElementById("b-sap-id").value.trim();
+          const fixedCredit = parseInt(document.getElementById("b-credit").value, 10) || 0;
+
+          if (!/^\d+$/.test(sapId)) {
+            document.getElementById("batch-msg").innerHTML = `<p class="msg-error">5th box SAP ID must contain numbers only.</p>`;
+            return;
+          }
+
+          let course = state.courses.find(c => c.name.toLowerCase() === courseName.toLowerCase());
+          if (!course && courseName) {
+            course = {
+              id: "course_" + Date.now(),
+              name: courseName,
+              roleTarget: "student",
+              subjects: [{ id: "subj_" + Date.now(), name: subjectName || "General", questionLimit: 20, chapters: [{ id: "chap_" + Date.now(), name: "Chapter 1", questionIds: [] }] }]
+            };
+            state.courses.push(course);
+          } else if (course && subjectName && !course.subjects.some(s => s.name.toLowerCase() === subjectName.toLowerCase())) {
+            course.subjects.push({ id: "subj_" + Date.now(), name: subjectName, questionLimit: 20, chapters: [{ id: "chap_" + Date.now(), name: "Chapter 1", questionIds: [] }] });
+          }
+
+          studentPhones.forEach(ph => {
+            const stu = state.students.find(s => s.phone === ph);
+            if (stu) {
+              if (course && !stu.courses.includes(course.id)) stu.courses.push(course.id);
+              stu.credits += fixedCredit;
+            }
+          });
+
+          state.batches.push({
+            id: "batch_" + Date.now(),
+            name,
+            courseName,
+            studentPhones,
+            subjectName,
+            sapId,
+            fixedCredit
+          });
+          saveState();
+          render();
+        };
+      }
+
+      if (tab === "day_limit") {
+        document.getElementById("save-limits-btn").onclick = () => {
+          state.settings.allCoursesDailyLimit = Math.max(1, parseInt(document.getElementById("lim-all").value, 10) || 1);
+          state.settings.adminDailyLimit = Math.max(1, parseInt(document.getElementById("lim-ap").value, 10) || 1);
+          saveState();
+          document.getElementById("lim-msg").innerHTML = `<p class="msg-success">Daily limits updated.</p>`;
+        };
+      }
+
+      if (tab === "edit_exams") {
+        document.getElementById("load-stu-exams-btn").onclick = () => {
+          const phone = document.getElementById("exam-stu-phone").value.trim();
+          const stu = state.students.find(s => s.phone === phone);
+          const target = document.getElementById("stu-exams-list");
+          if (!stu) {
+            target.innerHTML = `<p class="msg-error">Student not found.</p>`;
+            return;
+          }
+          target.innerHTML = `
+            <h4 style="margin-top:14px;">Tests for ${escapeHtml(stu.name)} (${escapeHtml(stu.phone)})</h4>
+            <table>
+              <thead><tr><th>Course</th><th>Subject</th><th>Chapter</th><th>Score (%)</th><th>Update</th></tr></thead>
+              <tbody>
+                ${(stu.tests || []).map((t, i) => `
+                  <tr>
+                    <td>${escapeHtml(t.courseName)}</td>
+                    <td>${escapeHtml(t.subjectName)}</td>
+                    <td>${escapeHtml(t.chapterName)}</td>
+                    <td><input type="number" id="mark-${i}" value="${t.scorePercent}" min="0" max="100" style="width:75px; padding:5px;" /></td>
+                    <td><button class="btn btn-green" onclick="updateStudentExamMark('${stu.phone}', ${i})">Save Mark</button></td>
+                  </tr>
+                `).join("") || `<tr><td colspan="5">No tests</td></tr>`}
+              </tbody>
+            </table>
+          `;
+        };
+      }
+
+      if (tab === "credits") {
+        document.getElementById("give-cred-btn").onclick = () => {
+          const phone = document.getElementById("cred-phone").value.trim();
+          const amt = parseInt(document.getElementById("cred-amount").value, 10);
+          const stu = state.students.find(s => s.phone === phone);
+          if (!stu || !amt) {
+            document.getElementById("cred-msg").innerHTML = `<p class="msg-error">Enter valid student mobile and credit amount.</p>`;
+            return;
+          }
+          stu.credits += amt;
+          saveState();
+          document.getElementById("cred-msg").innerHTML = `<p class="msg-success">Added ${amt} credits to ${escapeHtml(stu.phone)}. Total: ${stu.credits}</p>`;
+        };
+      }
+    }
+
+    window.assignCourseToStudent = (phone) => {
+      const courseId = document.getElementById(`assign-c-${phone}`)?.value;
+      const stu = state.students.find(s => s.phone === phone);
+      if (stu && courseId && !stu.courses.includes(courseId)) {
+        stu.courses.push(courseId);
+        saveState();
+        render();
+      }
+    };
+
+    window.setStudentDays = (phone) => {
+      const daysVal = parseInt(document.getElementById(`days-${phone}`)?.value, 10);
+      const stu = state.students.find(s => s.phone === phone);
+      if (stu) {
+        stu.dayLimitOverride = Number.isNaN(daysVal) ? null : daysVal;
+        saveState();
+        render();
+      }
+    };
+
+    window.startEditCourse = (courseId) => {
+      const c = state.courses.find(item => item.id === courseId);
+      if (!c) return;
+      document.getElementById("course-edit-area").innerHTML = `
+        <div class="card" style="margin-top:14px;">
+          <h4>Edit Course</h4>
+          <label>Course Name</label>
+          <input type="text" id="edit-c-name" class="border-input" value="${escapeHtml(c.name)}" />
+          <label>Subject Name</label>
+          <input type="text" id="edit-c-sub" class="border-input" value="${escapeHtml(c.subjects?.[0]?.name || "")}" />
+          <p>Save changes?</p>
+          <div class="row-actions">
+            <button class="btn btn-green" id="edit-c-yes">Yes</button>
+            <button class="btn btn-outline" id="edit-c-no">No</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("edit-c-yes").onclick = () => {
+        c.name = document.getElementById("edit-c-name").value.trim() || c.name;
+        const subName = document.getElementById("edit-c-sub").value.trim();
+        if (subName && c.subjects?.[0]) c.subjects[0].name = subName;
+        saveState();
+        render();
+      };
+      document.getElementById("edit-c-no").onclick = () => {
+        document.getElementById("course-edit-area").innerHTML = "";
+      };
+    };
+
+    window.deleteCourseById = (courseId) => {
+      state.courses = state.courses.filter(c => c.id !== courseId);
+      saveState();
+      render();
+    };
+
+    window.startEditAdmin = (phone) => {
+      const adm = state.admins.find(a => a.phone === phone);
+      if (!adm) return;
+      document.getElementById("admin-edit-area").innerHTML = `
+        <div class="card" style="margin-top:14px;">
+          <h4>Edit Admin</h4>
+          <label>Admin Name</label>
+          <input type="text" id="edit-adm-name" class="border-input" value="${escapeHtml(adm.name || "")}" />
+          <label>Admin Number</label>
+          <input type="text" id="edit-adm-phone" class="border-input" value="${escapeHtml(adm.phone)}" />
+          <button class="btn btn-green" id="save-adm-edit">Save Admin</button>
+        </div>
+      `;
+      document.getElementById("save-adm-edit").onclick = () => {
+        adm.name = document.getElementById("edit-adm-name").value.trim() || adm.name;
+        adm.phone = document.getElementById("edit-adm-phone").value.trim() || adm.phone;
+        saveState();
+        render();
+      };
+    };
+
+    window.askDeleteAdmin = (phone) => {
+      document.getElementById("admin-edit-area").innerHTML = `
+        <div class="card" style="margin-top:14px;">
+          <p>Delete admin <strong>${escapeHtml(phone)}</strong>?</p>
+          <div class="row-actions">
+            <button class="btn btn-danger" id="del-adm-yes">Yes</button>
+            <button class="btn btn-outline" id="del-adm-no">No</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("del-adm-yes").onclick = () => {
+        state.admins = state.admins.filter(a => a.phone !== phone);
+        saveState();
+        render();
+      };
+      document.getElementById("del-adm-no").onclick = () => {
+        document.getElementById("admin-edit-area").innerHTML = "";
+      };
+    };
+
+    window.deleteBatch = (batchId) => {
+      state.batches = state.batches.filter(b => b.id !== batchId);
+      saveState();
+      render();
+    };
+
+    window.updateStudentExamMark = (phone, index) => {
+      const stu = state.students.find(s => s.phone === phone);
+      const val = parseInt(document.getElementById(`mark-${index}`)?.value, 10);
+      if (stu && stu.tests[index] && !Number.isNaN(val)) {
+        stu.tests[index].scorePercent = Math.max(0, Math.min(100, val));
+        saveState();
+        document.getElementById("load-stu-exams-btn").click();
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    render();
+  </script>
+</body>
+</html>
